@@ -6,20 +6,41 @@
   <title>Akpabli Jezreel - AKP TECH SOLUTIONS</title>
   <style>
     :root {
-      --blue: #0057FF;
-      --black: #0A0A0A;
-      --dark: #1A1A1A;
+      --blue: #00A3FF;
+      --blue-glow: #0088FF;
+      --black: #000000;
+      --dark: #0A0A0A;
       --gray: #888;
       --white: #FFFFFF;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
+    
     body { 
       background: var(--black); 
       color: var(--white); 
-      background-image: 
-        linear-gradient(rgba(0,87,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,87,255,0.05) 1px, transparent 1px);
-      background-size: 50px 50px; /* SPIDER WEB GRID */
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* REAL SPIDER WEB BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 50% 50%, rgba(0,163,255,0.1) 0%, transparent 50%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><radialGradient id="glow"><stop offset="0%" stop-color="%2300A3FF" stop-opacity="0.8"/><stop offset="100%" stop-color="%2300A3FF" stop-opacity="0"/></radialGradient></defs><g stroke="%2300A3FF" stroke-width="1" opacity="0.3" fill="none"><circle cx="400" cy="400" r="50"/><circle cx="400" cy="400" r="100"/><circle cx="400" cy="400" r="150"/><circle cx="400" cy="400" r="200"/><circle cx="400" cy="400" r="250"/><circle cx="400" cy="400" r="300"/><line x1="400" y1="100" x2="400" y2="700"/><line x1="100" y1="400" x2="700" y2="400"/><line x1="188" y1="188" x2="612" y2="612"/><line x1="612" y1="188" x2="188" y2="612"/><line x1="400" y1="150" x2="650" y2="250"/><line x1="650" y1="250" x2="650" y2="550"/><line x1="650" y1="550" x2="400" y2="650"/><line x1="400" y1="650" x2="150" y2="550"/><line x1="150" y1="550" x2="150" y2="250"/><line x1="150" y1="250" x2="400" y2="150"/></g><g fill="%2300A3FF"><circle cx="400" cy="400" r="3"/><circle cx="400" cy="150" r="2"/><circle cx="650" cy="250" r="2"/><circle cx="650" cy="550" r="2"/><circle cx="400" cy="650" r="2"/><circle cx="150" cy="550" r="2"/><circle cx="150" cy="250" r="2"/></g></svg>') center/cover no-repeat;
+      z-index: -1;
+      filter: drop-shadow(0 0 20px rgba(0,163,255,0.3));
+      animation: pulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.7; }
     }
     
     /* HERO SECTION */
@@ -31,46 +52,49 @@
       align-items: center;
       text-align: center;
       padding: 40px 20px;
+      background: rgba(0,0,0,0.6);
     }
     .avatar {
       width: 120px; height: 120px; border-radius: 24px;
-      background: linear-gradient(135deg, var(--blue), #003FBF);
+      background: linear-gradient(135deg, var(--blue), var(--blue-glow));
       margin-bottom: 20px; border: 3px solid var(--blue);
       display: flex; align-items: center; justify-content: center;
       font-size: 48px; font-weight: bold;
+      box-shadow: 0 0 30px rgba(0,163,255,0.5);
     }
-    .portfolio-tag { color: var(--blue); font-size: 14px; letter-spacing: 2px; margin-bottom: 15px; }
-    .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 15px; }
-    .badge { background: var(--blue); color: white; padding: 12px 24px; border-radius: 50px; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+    .portfolio-tag { color: var(--blue); font-size: 14px; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 0 0 10px rgba(0,163,255,0.5); }
+    .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 15px; text-shadow: 0 0 20px rgba(0,163,255,0.3); }
+    .badge { background: var(--blue); color: white; padding: 12px 24px; border-radius: 50px; font-weight: 600; display: inline-block; margin-bottom: 15px; box-shadow: 0 0 20px rgba(0,163,255,0.4); }
     .location { color: var(--gray); margin-bottom: 30px; }
     .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
     .btn { padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s; }
-    .btn-primary { background: var(--blue); color: white; }
-    .btn-primary:hover { background: #003FBF; transform: translateY(-2px); }
-    .btn-secondary { background: transparent; color: white; border: 2px solid #333; }
-    .btn-secondary:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 0 20px rgba(0,163,255,0.4); }
+    .btn-primary:hover { background: var(--blue-glow); transform: translateY(-2px); box-shadow: 0 0 30px rgba(0,163,255,0.6); }
+    .btn-secondary { background: transparent; color: white; border: 2px solid var(--blue); }
+    .btn-secondary:hover { background: rgba(0,163,255,0.1); border-color: var(--blue); }
     
     /* SECTIONS */
-    section { padding: 100px 10%; max-width: 1200px; margin: 0 auto; }
-    .section-tag { color: var(--blue); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    section { padding: 100px 10%; max-width: 1200px; margin: 0 auto; background: rgba(10,10,0.85); border-top: 1px solid rgba(0,163,255,0.2); }
+    .section-tag { color: var(--blue); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; text-shadow: 0 0 10px rgba(0,163,255,0.5); }
     .section-title { font-size: 40px; font-weight: 800; margin-bottom: 20px; }
     .section-text { color: var(--gray); font-size: 18px; line-height: 1.8; max-width: 800px; }
     
     /* PROJECTS */
-    .projects { background: var(--dark); }
+    .projects { background: rgba(10,10,10,0.9); }
     .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
-    .card { background: var(--black); padding: 30px; border-radius: 16px; border: 1px solid var(--blue); transition: 0.3s; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,87,255,0.2); }
+    .card { background: rgba(0,0,0,0.8); padding: 30px; border-radius: 16px; border: 1px solid var(--blue); transition: 0.3s; backdrop-filter: blur(10px); }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 0 40px rgba(0,163,255,0.3); border-color: var(--blue-glow); }
     .card h3 { color: var(--blue); margin-bottom: 10px; font-size: 24px; }
     .card .link { color: var(--blue); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; }
+    .card .link:hover { text-shadow: 0 0 10px rgba(0,163,255,0.8); }
     
     /* CONTACT */
     .contact-btns { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
     .btn-whatsapp { background: #25D366; color: white; }
     
     /* FOOTER */
-    footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--dark); color: var(--gray); }
-    footer strong { color: var(--blue); }
+    footer { text-align: center; padding: 40px 20px; border-top: 1px solid rgba(0,163,255,0.2); color: var(--gray); background: rgba(0,0,0,0.9); }
+    footer strong { color: var(--blue); text-shadow: 0 0 10px rgba(0,163,255,0.5); }
   </style>
 </head>
 <body>
@@ -120,7 +144,7 @@
       </div>
       <div class="card">
         <h3>Portfolio Website</h3>
-        <p>This website. Built with HTML, CSS, and JavaScript. Blue + Black spider web design focused on conversions.</p>
+        <p>This website. Built with HTML, CSS, and JavaScript. Blue neon spider web design focused on conversions.</p>
       </div>
     </div>
   </section>
@@ -145,4 +169,4 @@
   </footer>
   
 </body>
-        </html>
+</html>
