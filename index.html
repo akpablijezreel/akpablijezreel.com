@@ -21,13 +21,9 @@
     
     /* REAL GLOWING SPIDER WEB BACKGROUND */
     body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: 
+  content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7); z-index: -1;
+    }
         radial-gradient(circle at 50% 50%, rgba(0,163,255,0.15) 0%, transparent 60%),
         url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><g stroke="%2300A3FF" stroke-width="1.5" opacity="0.4" fill="none"><circle cx="500" cy="500" r="60"/><circle cx="500" cy="500" r="120"/><circle cx="500" cy="500" r="180"/><circle cx="500" cy="500" r="240"/><circle cx="500" cy="500" r="300"/><circle cx="500" cy="500" r="360"/><line x1="500" y1="140" x2="500" y2="860"/><line x1="140" y1="500" x2="860" y2="500"/><line x1="245" y1="245" x2="755" y2="755"/><line x1="755" y1="245" x2="245" y2="755"/><line x1="500" y1="200" x2="700" y2="300"/><line x1="700" y1="300" x2="700" y2="700"/><line x1="700" y1="700" x2="500" y2="800"/><line x1="500" y1="800" x2="300" y2="700"/><line x1="300" y1="700" x2="300" y2="300"/><line x1="300" y1="300" x2="500" y2="200"/></g><g fill="%2300A3FF" filter="url(%23glow)"><circle cx="500" cy="500" r="4"/><circle cx="500" cy="140" r="3"/><circle cx="860" cy="500" r="3"/><circle cx="500" cy="860" r="3"/><circle cx="140" cy="500" r="3"/></g><defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>') center/cover no-repeat;
       z-index: -1;
