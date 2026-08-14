@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akpabli Jezreel - AKP TECH SOLUTIONS | Software Engineer Accra</title>
+  <style>
+    :root {
+      --blue: #0057FF;
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+      --gray: #1A1A1A;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: var(--black); color: var(--white); overflow-x: hidden; }
+    
+    /* SPIDER WEB BACKGROUND */
+    .web-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(0,87,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0,87,255,0.1) 0%, transparent 50%);
+      z-index: -1;
+    }
+    
+    /* HEADER */
+    header { padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: bold; color: var(--blue); }
+    
+    /* HERO */
+    .hero { padding: 100px 10%; text-align: center; }
+    .hero h1 { font-size: 60px; color: var(--blue); }
+    .hero p { font-size: 20px; margin: 20px 0; color: #ccc; }
+    
+    /* BUTTONS */
+    .btn { padding: 15px 30px; background: var(--blue); color: white; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block; margin: 10px; transition: 0.3s; }
+    .btn:hover { background: #003FBF; transform: scale(1.05); }
+    .btn-whatsapp { background: #25D366; }
+    
+    /* PROJECTS */
+    .projects { padding: 80px 10%; background: var(--gray); }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+    .card { background: var(--black); padding: 30px; border-radius: 10px; border: 1px solid var(--blue); }
+    .card h3 { color: var(--blue); margin-bottom: 10px; }
+    
+    /* FOOTER */
+    footer { padding: 40px 10%; text-align: center; border-top: 1px solid var(--gray); }
+  </style>
+</head>
+<body>
+  <div class="web-bg"></div>
+  
+  <header>
+    <div class="logo">AKP TECH SOLUTIONS</div>
+  </header>
+  
+  <section class="hero">
+    <h1>AKPABLI JEZREEL</h1>
+    <p>Software Engineer | Full Stack Developer | Cybersecurity | Accra, Ghana</p>
+    <p>Building solutions that grow businesses</p>
+    <a href="https://wa.me/233598933259" class="btn btn-whatsapp">💬 WhatsApp Me</a>
+    <a href="mailto:info@akpablijezreel.com" class="btn">📧 Email Me</a>
+  </section>
+  
+  <section class="projects">
+    <h2 style="text-align:center; font-size: 40px;">My Projects</h2>
+    <div class="project-grid">
+      <div class="card">
+        <h3>ShopBook</h3>
+        <p>Business app to track sales, expenses, and profit. Built with React + Firebase</p>
