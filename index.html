@@ -3,68 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akpabli Jezreel - AKP TECH SOLUTIONS | Software Engineer Accra</title>
+  <title>Akpabli Jezreel - AKP TECH SOLUTIONS</title>
   <style>
     :root {
       --blue: #0057FF;
       --black: #0A0A0A;
+      --dark: #1A1A1A;
+      --gray: #888;
       --white: #FFFFFF;
-      --gray: #1A1A1A;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body { background: var(--black); color: var(--white); overflow-x: hidden; }
-    
-    /* SPIDER WEB BACKGROUND */
-    .web-bg {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: 
-        radial-gradient(circle at 20% 50%, rgba(0,87,255,0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(0,87,255,0.1) 0%, transparent 50%);
-      z-index: -1;
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
+    body { 
+      background: var(--black); 
+      color: var(--white); 
+      background-image: 
+        linear-gradient(rgba(0,87,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,87,255,0.05) 1px, transparent 1px);
+      background-size: 50px 50px; /* SPIDER WEB GRID */
     }
     
-    /* HEADER */
-    header { padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 24px; font-weight: bold; color: var(--blue); }
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 24px;
+      background: linear-gradient(135deg, var(--blue), #003FBF);
+      margin-bottom: 20px; border: 3px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; font-weight: bold;
+    }
+    .portfolio-tag { color: var(--blue); font-size: 14px; letter-spacing: 2px; margin-bottom: 15px; }
+    .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 15px; }
+    .badge { background: var(--blue); color: white; padding: 12px 24px; border-radius: 50px; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+    .location { color: var(--gray); margin-bottom: 30px; }
+    .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-primary:hover { background: #003FBF; transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: white; border: 2px solid #333; }
+    .btn-secondary:hover { border-color: var(--blue); }
     
-    /* HERO */
-    .hero { padding: 100px 10%; text-align: center; }
-    .hero h1 { font-size: 60px; color: var(--blue); }
-    .hero p { font-size: 20px; margin: 20px 0; color: #ccc; }
-    
-    /* BUTTONS */
-    .btn { padding: 15px 30px; background: var(--blue); color: white; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block; margin: 10px; transition: 0.3s; }
-    .btn:hover { background: #003FBF; transform: scale(1.05); }
-    .btn-whatsapp { background: #25D366; }
+    /* SECTIONS */
+    section { padding: 100px 10%; max-width: 1200px; margin: 0 auto; }
+    .section-tag { color: var(--blue); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .section-title { font-size: 40px; font-weight: 800; margin-bottom: 20px; }
+    .section-text { color: var(--gray); font-size: 18px; line-height: 1.8; max-width: 800px; }
     
     /* PROJECTS */
-    .projects { padding: 80px 10%; background: var(--gray); }
+    .projects { background: var(--dark); }
     .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
-    .card { background: var(--black); padding: 30px; border-radius: 10px; border: 1px solid var(--blue); }
-    .card h3 { color: var(--blue); margin-bottom: 10px; }
+    .card { background: var(--black); padding: 30px; border-radius: 16px; border: 1px solid var(--blue); transition: 0.3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,87,255,0.2); }
+    .card h3 { color: var(--blue); margin-bottom: 10px; font-size: 24px; }
+    
+    /* CONTACT */
+    .contact-btns { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+    .btn-whatsapp { background: #25D366; color: white; }
     
     /* FOOTER */
-    footer { padding: 40px 10%; text-align: center; border-top: 1px solid var(--gray); }
+    footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--dark); color: var(--gray); }
+    footer strong { color: var(--blue); }
   </style>
 </head>
 <body>
-  <div class="web-bg"></div>
   
-  <header>
-    <div class="logo">AKP TECH SOLUTIONS</div>
-  </header>
-  
+  <!-- HERO SECTION -->
   <section class="hero">
+    <div class="avatar">AJ</div>
+    <div class="portfolio-tag">PORTFOLIO • 2026</div>
     <h1>AKPABLI JEZREEL</h1>
-    <p>Software Engineer | Full Stack Developer | Cybersecurity | Accra, Ghana</p>
-    <p>Building solutions that grow businesses</p>
-    <a href="https://wa.me/233598933259" class="btn btn-whatsapp">💬 WhatsApp Me</a>
-    <a href="mailto:info@akpablijezreel.com" class="btn">📧 Email Me</a>
+    <div class="badge">Software Engineer & Full Stack Developer</div>
+    <div class="location">Accra, Ghana</div>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary">Start a project</a>
+      <a href="#projects" class="btn btn-secondary">View work</a>
+    </div>
   </section>
   
-  <section class="projects">
-    <h2 style="text-align:center; font-size: 40px;">My Projects</h2>
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="section-tag">ABOUT</div>
+    <h2 class="section-title">Background</h2>
+    <p class="section-text">
+      Software Engineer and Full Stack Developer based in Accra, Ghana, specializing in secure, scalable, and production-ready web applications. 
+      Experienced in modern full-stack development using React, Node.js, Firebase, and Tailwind CSS. 
+      Founder of <strong>AKP TECH SOLUTIONS</strong> - building digital products that help businesses grow.
+      Passionate about clean code, cybersecurity, and creating solutions for the Ghanaian market.
+    </p>
+  </section>
+  
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="projects">
+    <div class="section-tag">WORK</div>
+    <h2 class="section-title">Featured Projects</h2>
     <div class="project-grid">
       <div class="card">
         <h3>ShopBook</h3>
-        <p>Business app to track sales, expenses, and profit. Built with React + Firebase</p>
+        <p>Business management app to track sales, expenses, and profit. Built with React + Firebase. Helps small businesses in Ghana go digital.</p>
+      </div>
+      <div class="card">
+        <h3>Task Manager</h3>
+        <p>Productivity app for teams to manage tasks, deadlines and collaboration. Clean UI with real-time updates.</p>
+      </div>
+      <div class="card">
+        <h3>AKP TECH SOLUTIONS Website</h3>
+        <p>Company portfolio website showcasing services in web development, cybersecurity, and software solutions.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="section-tag">GET IN TOUCH</div>
+    <h2 class="section-title">Let's work together</h2>
+    <p class="section-text">
+      Chat about projects, web development, or collaboration. I'm always open to new opportunities.
+    </p>
+    <div class="contact-btns">
+      <a href="mailto:info@akpablijezreel.com" class="btn btn-primary">📧 Email</a>
+      <a href="https://github.com/akpablijezreel" class="btn btn-secondary">GitHub</a>
+      <a href="https://wa.me/233598933259" class="btn btn-whatsapp">💬 WhatsApp</a>
+    </div>
+  </section>
+  
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <strong>AKP-TECH-SOLUTIONS</strong></p>
+  </footer>
+  
+</body>
+</html>
